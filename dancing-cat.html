@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dancing Cat</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#disco-ball {
+  position: fixed;
+  top: 40px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #aaa, #666);
+  box-shadow: 0 0 60px rgba(255,255,255,0.3), 0 0 120px rgba(255,200,100,0.2);
+  z-index: 10;
+  animation: discoSpin 3s linear infinite;
+}
+#disco-ball::after {
+  content: '';
+  position: absolute;
+  top: -20px; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; height: 20px;
+  background: #888;
+}
+@keyframes discoSpin { to { transform: translateX(-50%) rotate(360deg); } }
+
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-container {
+  position: relative;
+  animation: catBounce 0.6s ease-in-out infinite;
+}
+
+@keyframes catBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.cat {
+  width: 240px;
+  height: 300px;
+  position: relative;
+}
+
+/* Body */
+.cat-body {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  width: 130px; height: 100px;
+  background: linear-gradient(180deg, #ff8c42, #e67330);
+  border-radius: 50% 50% 45% 45%;
+  animation: bodySway 0.6s ease-in-out infinite;
+}
+
+@keyframes bodySway {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50% { transform: translateX(-50%) rotate(3deg); }
+}
+
+/* Head */
+.cat-head {
+  position: absolute;
+  top: 15px; left: 50%;
+  transform: translateX(-50%);
+  width: 110px; height: 95px;
+  background: linear-gradient(180deg, #ff9a4a, #ff8c42);
+  border-radius: 50% 50% 45% 45%;
+  z-index: 2;
+  animation: headBob 0.3s ease-in-out infinite;
+}
+
+@keyframes headBob {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+  50% { transform: translateX(-50%) translateY(-3px) rotate(2deg); }
+}
+
+/* Ears */
+.ear {
+  position: absolute;
+  top: -10px;
+  width: 30px; height: 35px;
+  background: linear-gradient(180deg, #ff8c42, #e67330);
+  border-radius: 50% 50% 0 0;
+  z-index: 1;
+}
+.ear-left { left: 8px; transform: rotate(-15deg); }
+.ear-right { right: 8px; transform: rotate(15deg); }
+.ear-inner {
+  position: absolute;
+  top: 5px; left: 5px;
+  width: 20px; height: 22px;
+  background: #ffb3a0;
+  border-radius: 50% 50% 0 0;
+}
+
+/* Eyes */
+.eyes {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  z-index: 3;
+}
+.eye {
+  width: 22px; height: 24px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  position: relative;
+  animation: blink 3s ease-in-out infinite;
+}
+.eye::after {
+  content: '';
+  position: absolute;
+  top: 4px; left: 6px;
+  width: 8px; height: 8px;
+  background: #fff;
+  border-radius: 50%;
+}
+@keyframes blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+/* Mouth */
+.mouth {
+  position: absolute;
+  bottom: 25px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.mouth-line {
+  width: 20px; height: 10px;
+  border-bottom: 3px solid #c45d1a;
+  border-radius: 0 0 50% 50%;
+}
+.nose {
+  position: absolute;
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 6px;
+  background: #ff6b8a;
+  border-radius: 50%;
+}
+
+/* Whiskers */
+.whisker {
+  position: absolute;
+  top: 48px;
+  width: 40px; height: 2px;
+  background: #c45d1a;
+  z-index: 3;
+}
+.whisker-l1 { left: -25px; transform: rotate(-10deg); }
+.whisker-l2 { left: -22px; top: 54px; transform: rotate(5deg); }
+.whisker-r1 { right: -25px; transform: rotate(10deg); }
+.whisker-r2 { right: -22px; top: 54px; transform: rotate(-5deg); }
+
+/* Arms */
+.arm {
+  position: absolute;
+  bottom: 20px;
+  width: 22px; height: 65px;
+  background: linear-gradient(180deg, #ff8c42, #e67330);
+  border-radius: 10px;
+  transform-origin: top center;
+  z-index: 1;
+}
+.arm-left {
+  left: 5px;
+  animation: armWaveL 0.3s ease-in-out infinite;
+}
+.arm-right {
+  right: 5px;
+  animation: armWaveR 0.3s ease-in-out infinite;
+}
+
+@keyframes armWaveL {
+  0%, 100% { transform: rotate(-35deg); }
+  50% { transform: rotate(-55deg); }
+}
+@keyframes armWaveR {
+  0%, 100% { transform: rotate(35deg); }
+  50% { transform: rotate(55deg); }
+}
+
+/* Paws (hands) */
+.paw {
+  position: absolute;
+  bottom: -5px;
+  width: 24px; height: 18px;
+  background: #ffb3a0;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Legs */
+.leg {
+  position: absolute;
+  bottom: -15px;
+  width: 24px; height: 45px;
+  background: linear-gradient(180deg, #e67330, #d4622a);
+  border-radius: 8px;
+  transform-origin: top center;
+}
+.leg-left {
+  left: 30px;
+  animation: legTapL 0.3s ease-in-out infinite;
+}
+.leg-right {
+  right: 30px;
+  animation: legTapR 0.3s ease-in-out infinite;
+}
+
+@keyframes legTapL {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(15deg); }
+}
+@keyframes legTapR {
+  0%, 100% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+}
+
+/* Feet */
+.foot {
+  position: absolute;
+  bottom: -10px;
+  width: 26px; height: 14px;
+  background: #ffb3a0;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Tail */
+.tail {
+  position: absolute;
+  bottom: 30px; right: -30px;
+  width: 50px; height: 14px;
+  background: #e67330;
+  border-radius: 7px;
+  transform-origin: left center;
+  animation: tailWag 0.4s ease-in-out infinite;
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(30deg); }
+}
+
+/* Stripes on body */
+.stripe {
+  position: absolute;
+  height: 4px;
+  background: #d4622a;
+  border-radius: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.stripe-1 { top: 25px; width: 35px; }
+.stripe-2 { top: 35px; width: 45px; }
+.stripe-3 { top: 45px; width: 38px; }
+.stripe-4 { top: 55px; width: 50px; }
+
+/* Floor */
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 400px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  border-radius: 2px;
+}
+
+/* Shadow */
+.shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.3), transparent);
+  animation: shadowPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1); opacity: 0.3; }
+  50% { transform: translateX(-50%) scaleX(1.3) scaleY(0.6); opacity: 0.15; }
+}
+
+/* Music notes floating */
+.note {
+  position: fixed;
+  font-size: 24px;
+  animation: noteFloat 3s ease-in infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes noteFloat {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-400px) rotate(360deg); opacity: 0; }
+}
+
+/* Beat rings */
+.beat-ring {
+  position: fixed;
+  border-radius: 50%;
+  border: 2px solid rgba(255,200,100,0.4);
+  animation: beatRingAnim 0.8s ease-out forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes beatRingAnim {
+  0% { width: 10px; height: 10px; opacity: 0.8; }
+  100% { width: 500px; height: 500px; opacity: 0; }
+}
+
+/* Title */
+.title {
+  position: fixed;
+  top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  z-index: 20;
+}
+
+.title span {
+  display: inline-block;
+  animation: titleBob 1.5s ease-in-out infinite;
+}
+@keyframes titleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Beat indicator */
+.beat-vis {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 40px;
+  z-index: 15;
+}
+.beat-bar {
+  width: 6px;
+  background: linear-gradient(180deg, #ff6b8a, #ff8c42);
+  border-radius: 3px 3px 0 0;
+  animation: barAnim 0.4s ease-in-out infinite alternate;
+}
+@keyframes barAnim {
+  0% { height: 5px; }
+  100% { height: 40px; }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .cat { transform: scale(0.7); }
+}
+</style>
+</head>
+<body>
+
+<div class="title">🎵 <span>d</span><span>a</span><span>n</span><span>c</span><span>i</span><span>n</span><span>g</span><span> </span><span>c</span><span>a</span><span>t</span> 🎵</div>
+
+<div id="disco-ball"></div>
+
+<div class="scene">
+  <div class="cat-container">
+    <div class="shadow"></div>
+    <div class="cat">
+      <!-- Ears -->
+      <div class="ear ear-left"><div class="ear-inner"></div></div>
+      <div class="ear ear-right"><div class="ear-inner"></div></div>
+
+      <!-- Head -->
+      <div class="cat-head">
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+        <div class="mouth">
+          <div class="nose"></div>
+          <div class="mouth-line"></div>
+        </div>
+        <div class="whisker whisker-l1"></div>
+        <div class="whisker whisker-l2"></div>
+        <div class="whisker whisker-r1"></div>
+        <div class="whisker whisker-r2"></div>
+      </div>
+
+      <!-- Arms -->
+      <div class="arm arm-left">
+        <div class="paw"></div>
+      </div>
+      <div class="arm arm-right">
+        <div class="paw"></div>
+      </div>
+
+      <!-- Body -->
+      <div class="cat-body">
+        <div class="stripe stripe-1"></div>
+        <div class="stripe stripe-2"></div>
+        <div class="stripe stripe-3"></div>
+        <div class="stripe stripe-4"></div>
+      </div>
+
+      <!-- Legs -->
+      <div class="leg leg-left">
+        <div class="foot"></div>
+      </div>
+      <div class="leg leg-right">
+        <div class="foot"></div>
+      </div>
+
+      <!-- Tail -->
+      <div class="tail"></div>
+    </div>
+    <div class="floor"></div>
+  </div>
+</div>
+
+<div class="beat-vis" id="beatVis"></div>
+
+<script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let isPlaying = false;
+
+function initBeatBars() {
+  const container = document.getElementById('beatVis');
+  for (let i = 0; i < 32; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'beat-bar';
+    bar.style.animationDelay = `${i * 0.03}s`;
+    bar.style.animationDuration = `${0.2 + Math.random() * 0.3}s`;
+    container.appendChild(bar);
+  }
+}
+initBeatBars();
+
+function createBeatRing(x, y) {
+  const ring = document.createElement('div');
+  ring.className = 'beat-ring';
+  ring.style.left = x + 'px';
+  ring.style.top = y + 'px';
+  ring.style.transform = 'translate(-50%, -50%)';
+  document.body.appendChild(ring);
+  setTimeout(() => ring.remove(), 800);
+}
+
+function createMusicalNote() {
+  const notes = ['♪', '♫', '♬', '🎵', '🎶', '✦', '⚡'];
+  const note = document.createElement('div');
+  note.className = 'note';
+  note.textContent = notes[Math.floor(Math.random() * notes.length)];
+  note.style.left = (100 + Math.random() * (window.innerWidth - 200)) + 'px';
+  note.style.bottom = '100px';
+  note.style.animationDuration = (2 + Math.random() * 2) + 's';
+  note.style.fontSize = (18 + Math.random() * 20) + 'px';
+  note.style.color = `hsl(${Math.random() * 60 + 20}, 100%, 70%)`;
+  document.body.appendChild(note);
+  setTimeout(() => note.remove(), 4000);
+}
+
+// Background disco light flashes
+let flashInterval;
+function startDiscoFlash() {
+  const colors = ['rgba(255,50,50,0.03)', 'rgba(50,255,50,0.03)', 'rgba(50,50,255,0.03)',
+                  'rgba(255,255,50,0.03)', 'rgba(255,50,255,0.03)', 'rgba(50,255,255,0.03)'];
+  let i = 0;
+  flashInterval = setInterval(() => {
+    document.body.style.background = `linear-gradient(135deg, #0f0c29, ${colors[i % colors.length]}, #24243e)`;
+    i++;
+  }, 200);
+}
+
+// Generate beat using Web Audio API
+let beatInterval;
+
+function startMusic() {
+  if (isPlaying) return;
+  isPlaying = true;
+
+  const now = audioCtx.currentTime;
+
+  // Create kick drum pattern
+  function scheduleKick() {
+    if (!isPlaying) return;
+    const kick = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    kick.type = 'sine';
+    kick.frequency.setValueAtTime(150, audioCtx.currentTime);
+    kick.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+    kick.connect(gain);
+    gain.connect(audioCtx.destination);
+    kick.start();
+    kick.stop(audioCtx.currentTime + 0.2);
+  }
+
+  function scheduleSnare() {
+    if (!isPlaying) return;
+    const bufferSize = audioCtx.sampleRate * 0.1;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.15));
+    }
+    const snare = audioCtx.createBufferSource();
+    const gain = audioCtx.createGain();
+    snare.buffer = buffer;
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+    snare.connect(gain);
+    gain.connect(audioCtx.destination);
+    snare.start();
+  }
+
+  function scheduleHihat() {
+    if (!isPlaying) return;
+    const bufferSize = audioCtx.sampleRate * 0.03;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.1));
+    }
+    const hihat = audioCtx.createBufferSource();
+    const gain = audioCtx.createGain();
+    hihat.buffer = buffer;
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+    hihat.connect(gain);
+    gain.connect(audioCtx.destination);
+    hihat.start();
+  }
+
+  let beatCount = 0;
+  const bpm = 140;
+
+  function play() {
+    if (!isPlaying) return;
+
+    if (beatCount % 4 === 0) {
+      scheduleKick();
+      createBeatRing(window.innerWidth / 2, window.innerHeight / 2);
+      createMusicalNote();
+    }
+    if (beatCount % 4 === 2) {
+      scheduleKick();
+      scheduleSnare();
+      createMusicalNote();
+    }
+    if (beatCount % 2 === 1) {
+      scheduleSnare();
+    }
+    scheduleHihat();
+
+    // Sync cat bounce with beat (double time)
+    const cat = document.querySelector('.cat-container');
+    if (cat) {
+      if (beatCount % 2 === 0) {
+        cat.style.animationDuration = '0.3s';
+        setTimeout(() => { cat.style.animationDuration = '0.6s'; }, 150);
+      }
+    }
+
+    beatCount++;
+    const interval = 60000 / bpm;
+    beatInterval = setTimeout(play, interval);
+  }
+
+  play();
+  startDiscoFlash();
+}
+
+function stopMusic() {
+  isPlaying = false;
+  if (beatInterval) clearTimeout(beatInterval);
+  if (flashInterval) clearInterval(flashInterval);
+  document.body.style.background = 'linear-gradient(135deg, #0f0c29, #302b63, #24243e)';
+}
+
+// Toggle on click
+document.addEventListener('click', () => {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (isPlaying) stopMusic();
+  else startMusic();
+});
+
+// Initial floating notes without sound
+setInterval(() => {
+  if (!isPlaying) createMusicalNote();
+}, 1500);
+
+// Show hint
+const hint = document.createElement('div');
+hint.style.cssText = `
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.3); font-size: 13px; z-index: 20;
+  cursor: pointer; transition: opacity 0.5s; letter-spacing: 1px;
+`;
+hint.textContent = 'click to dance! 🐱';
+document.body.appendChild(hint);
+
+document.addEventListener('click', () => {
+  hint.style.opacity = '0';
+  setTimeout(() => hint.remove(), 500);
+}, { once: true });
+
+// Parallax disco light dots
+function createLights() {
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1';
+  document.body.prepend(canvas);
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+
+  const dots = [];
+  for (let i = 0; i < 30; i++) {
+    dots.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 2 + Math.random() * 4,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      hue: Math.random() * 360,
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach(d => {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+      const alpha = isPlaying ? 0.6 : 0.2;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${d.hue}, 100%, 70%, ${alpha})`;
+      ctx.fill();
+      const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
+      glow.addColorStop(0, `hsla(${d.hue}, 100%, 70%, ${alpha * 0.3})`);
+      glow.addColorStop(1, `hsla(${d.hue}, 100%, 70%, 0)`);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r * 4, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+createLights();
+</script>
+</body>
+</html>
